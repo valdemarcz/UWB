@@ -14,7 +14,7 @@ Pomyśl, co może się stać, jeśli ten sam klient wyśle dwa żądania z tym s
 
 ## Zadanie
 
-1. Przygotuj w AWS tabelę DynamoDB, funkcję Lambda API, jej rolę wykonawczą i dwie trasy w API Gateway HTTP API. Zastosuj ustalony na kursie sposób dostępu do tras. Rola funkcji powinna obejmować operacje potrzebne na tej tabeli oraz zapis logów.
+1. Przygotuj w AWS tabelę DynamoDB, funkcję Lambda API, jej rolę wykonawczą i dwie trasy w API Gateway HTTP API. Rola funkcji powinna obejmować operacje potrzebne na tej tabeli oraz zapis logów.
 2. Zaimplementuj `POST /requests`. Sprawdź format JSON, identyfikator, scenariusz i pola wariantu według [kontraktu](README.md#wspólny-kontrakt-api). Dla nowego poprawnego zlecenia zwróć `201` po zapisaniu rekordu w stanie `DRAFT`.
 3. Zaimplementuj `GET /requests/{id}`. Odczytaj stan po identyfikatorze i zwróć `apiVersion` w odpowiedzi dla istniejącego rekordu. Po `POST` wykonaj osobne `GET`. Jeśli odczyt od razu po zapisie ma dać aktualny stan, sprawdź ustawienie spójności odczytu. [Spójność odczytu DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html)
 4. Określ zachowanie dla ponowienia z tym samym ID. Ten sam zestaw danych ma zachować jeden szkic. Zmiana danych przy tym samym ID kończy się `409` i zachowuje wcześniejszy rekord.
